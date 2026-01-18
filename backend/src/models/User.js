@@ -37,12 +37,12 @@ const userSchema = new mongoose.Schema({
     },
     department: {
         type: String,
-        enum: ['CS', 'EE', 'ME', 'CE', 'MBA', 'PHARMACY', null]
+        enum: ['CS', 'AI', 'ML', null]
     },
     semester: {
         type: Number,
         min: 1,
-        max: 12
+        max: 4
     },
     advisor: {
         type: mongoose.Schema.Types.ObjectId,

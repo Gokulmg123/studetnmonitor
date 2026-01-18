@@ -12,7 +12,7 @@ const academicRecordSchema = new mongoose.Schema({
         gpa: {
             type: Number,
             min: 0,
-            max: 4.0
+            max: 10.0
         },
         creditsAttempted: Number,
         creditsEarned: Number,
@@ -29,7 +29,7 @@ const academicRecordSchema = new mongoose.Schema({
         type: Number,
         default: 0,
         min: 0,
-        max: 4.0
+        max: 10.0
     },
     totalCreditsAttempted: {
         type: Number,

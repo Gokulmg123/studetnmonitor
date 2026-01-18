@@ -3,16 +3,28 @@ const router = express.Router();
 const { protect, authorize } = require('../middleware/auth');
 const adminController = require('../controllers/adminController');
 
-// All admin routes require authentication
+// All admin routes require authentication + admin role
 router.use(protect);
+router.use(authorize('admin'));
 
-// Admin-specific routes
-router.get('/users', authorize('admin'), adminController.getAllUsers);
-router.post('/users', authorize('admin'), adminController.createUser);
-router.put('/users/:userId', authorize('admin'), adminController.updateUser);
-router.delete('/users/:userId', authorize('admin'), adminController.deleteUser);
-router.post('/students/:studentId/assign-advisor', authorize('admin'), adminController.assignAdvisor);
-router.get('/analytics', authorize('admin'), adminController.getAnalytics);
-router.get('/reports', authorize('admin'), adminController.generateReports);
+// =====================
+// User Management
+// =====================
+router.get('/users', adminController.getAllUsers);
+router.post('/users', adminController.createUser);
+router.put('/users/:userId', adminController.updateUser);
+router.delete('/users/:userId', adminController.deleteUser);
+
+// =====================
+// Advisor ↔ Department
+// =====================
+router.post('/advisor-department', adminController.assignAdvisorToDepartment);
+router.get('/advisor-department', adminController.getAdvisorDepartments);
+
+// =====================
+// Analytics & Reports
+// =====================
+router.get('/analytics', adminController.getAnalytics);
+router.get('/reports', adminController.generateReports);
 
 module.exports = router;

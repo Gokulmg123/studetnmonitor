@@ -4,10 +4,10 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 
-const authRoutes = require('./routes/auth');
-const studentRoutes = require('./routes/students');
-const advisorRoutes = require('./routes/advisor');
-const adminRoutes = require('./routes/admin');
+const authRoutes = require('./src/routes/auth');
+const studentRoutes = require('./src/routes/students');
+const advisorRoutes = require('./src/routes/advisor');
+const adminRoutes = require('./src/routes/admin');
 
 const app = express();
 

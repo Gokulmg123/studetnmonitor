@@ -173,3 +173,12 @@ exports.getRiskStudents = async (req, res) => {
         });
     }
 };
+
+exports.getMyStudents = async (req, res) => {
+  const students = await User.find({
+    role: 'student',
+    advisor: req.user._id
+  }).select('-password');
+
+  res.json({ success: true, data: students });
+};

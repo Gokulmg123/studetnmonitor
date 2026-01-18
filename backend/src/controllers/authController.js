@@ -114,8 +114,8 @@ exports.login = async (req, res) => {
 
 exports.getMe = async (req, res) => {
     try {
-        const user = await User.findById(req.user.id);
-        res.json({
+        const user = req.user;
+            res.json({
             success: true,
             user
         });
@@ -133,30 +133,4 @@ exports.logout = (req, res) => {
         success: true,
         message: 'Logged out successfully'
     });
-};
-
-exports.protect = async (req, res, next) => {
-    let token;
-    
-    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-        token = req.headers.authorization.split(' ')[1];
-    }
-    
-    if (!token) {
-        return res.status(401).json({
-            success: false,
-            message: 'Not authorized to access this route'
-        });
-    }
-    
-    try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = await User.findById(decoded.userId).select('-password');
-        next();
-    } catch (error) {
-        return res.status(401).json({
-            success: false,
-            message: 'Not authorized to access this route'
-        });
-    }
 };

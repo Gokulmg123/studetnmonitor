@@ -1,39 +1,21 @@
-const express = require('express');
-const app = express();
-const cors = require('cors');
+const app = require('./app');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
 
-app.use(cors());
-app.use(express.json());
+dotenv.config();
 
-// Test endpoints
-app.get('/health', (req, res) => {
-    res.json({ status: 'OK', message: 'Server is running' });
-});
+const PORT = process.env.PORT || 5000;
 
-app.post('/api/auth/register', (req, res) => {
-    console.log('Register request:', req.body);
-    res.json({ 
-        success: true, 
-        message: 'User registered successfully',
-        user: req.body
+// MongoDB connection
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => {
+    console.log('MongoDB connected');
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
     });
-});
-
-app.post('/api/auth/login', (req, res) => {
-    console.log('Login request:', req.body);
-    res.json({ 
-        success: true, 
-        message: 'Login successful',
-        token: 'test-jwt-token-123',
-        user: { id: '1', email: req.body.email, role: 'admin' }
-    });
-});
-
-const PORT = 5000;
-app.listen(PORT, () => {
-    console.log(`Minimal server running on port ${PORT}`);
-    console.log(`Test endpoints:`);
-    console.log(`  GET  http://localhost:${PORT}/health`);
-    console.log(`  POST http://localhost:${PORT}/api/auth/register`);
-    console.log(`  POST http://localhost:${PORT}/api/auth/login`);
-});
+  })
+  .catch((err) => {
+    console.error('MongoDB connection error:', err);
+    process.exit(1);
+  });

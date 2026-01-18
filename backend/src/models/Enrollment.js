@@ -52,7 +52,7 @@ const enrollmentSchema = new mongoose.Schema({
     },
     grade: {
         type: String,
-        enum: ['A', 'B', 'C', 'D', 'F', 'I', null],
+        enum: ['A', 'B', 'C', 'D', 'F', 'E', null],
         default: null
     },
     status: {

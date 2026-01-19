@@ -8,6 +8,7 @@ const authRoutes = require('./src/routes/auth');
 const studentRoutes = require('./src/routes/students');
 const advisorRoutes = require('./src/routes/advisor');
 const adminRoutes = require('./src/routes/admin');
+const courseroutes = require('./src/routes/courseRoutes');
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/advisor', advisorRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/courses', courseroutes);
 
 // Health check
 app.get('/health', (req, res) => {

@@ -27,4 +27,6 @@ router.get('/advisor-department', adminController.getAdvisorDepartments);
 router.get('/analytics', adminController.getAnalytics);
 router.get('/reports', adminController.generateReports);
 
+
+
 module.exports = router;

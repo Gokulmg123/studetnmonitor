@@ -96,7 +96,10 @@ exports.assignAdvisorToDepartment = async (req, res) => {
       { upsert: true, new: true }
     );
 
-    // Auto-assign all students in that department
+    // 🔥 THIS WAS MISSING
+    await User.findByIdAndUpdate(advisorId, { department });
+
+    // Auto-assign students
     await User.updateMany(
       { role: 'student', department },
       { advisor: advisorId }
@@ -107,6 +110,7 @@ exports.assignAdvisorToDepartment = async (req, res) => {
     res.status(400).json({ success: false, message: err.message });
   }
 };
+
 
 exports.getAdvisorDepartments = async (req, res) => {
   try {

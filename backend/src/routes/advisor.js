@@ -1,27 +1,17 @@
+// routes/advisor.js
 const express = require('express');
 const router = express.Router();
+
 const { protect, authorize } = require('../middleware/auth');
-const advisorController = require('../controllers/advisorController');
+const { getAdvisorProfile,getAdvisorStudentCount,getAdvisorStudents } = require('../controllers/advisorController');
 
-// Apply auth middleware to all routes
+// middleware
 router.use(protect);
+router.use(authorize('advisor'));
 
-// Get assigned students
-router.get('/students', authorize('advisor', 'admin'), advisorController.getAssignedStudents);
-
-// Get student details
-router.get('/students/:studentId', authorize('advisor', 'admin'), advisorController.getStudentDetails);
-
-// Get student progress
-router.get('/students/:studentId/progress', authorize('advisor', 'admin'), advisorController.getStudentProgress);
-
-// Add interaction
-router.post('/students/:studentId/interactions', authorize('advisor', 'admin'), advisorController.addInteraction);
-
-// Get interactions
-router.get('/students/:studentId/interactions', authorize('advisor', 'admin'), advisorController.getInteractions);
-
-// Get risk students
-router.get('/risk-students', authorize('advisor', 'admin'), advisorController.getRiskStudents);
+// routes
+router.get('/profile', getAdvisorProfile);
+router.get('/students/count', getAdvisorStudentCount);
+router.get('/students', getAdvisorStudents);
 
 module.exports = router;
